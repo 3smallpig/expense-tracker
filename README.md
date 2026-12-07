@@ -1,23 +1,78 @@
-# expense-tracker
+# Expense Tracker
 
-This project uses [Gradle](https://gradle.org/).
-To build and run the application, use the *Gradle* tool window by clicking the Gradle icon in the right-hand toolbar,
-or run it directly from the terminal:
+## Purpose
 
-* Run `./gradlew run` to build and run the application.
-* Run `./gradlew build` to only build the application.
-* Run `./gradlew check` to run all checks, including tests.
-* Run `./gradlew clean` to clean all build outputs.
+Expense Tracker is a Kotlin command-line application for recording, viewing, deleting
+and summarising personal expenses.
 
-Note the usage of the Gradle Wrapper (`./gradlew`).
-This is the suggested way to use Gradle in production projects.
+## Commands
 
-[Learn more about the Gradle Wrapper](https://docs.gradle.org/current/userguide/gradle_wrapper.html).
+```text
+add <amount> <category> <yyyy-MM-dd> <description>
+list
+delete <id>
+summary <yyyy-MM>
+help
+exit
+```
 
-[Learn more about Gradle tasks](https://docs.gradle.org/current/userguide/command_line_interface.html#common_tasks).
+## Example
 
-This project follows the suggested multi-module setup and consists of the `app` and `utils` subprojects.
-The shared build logic was extracted to a convention plugin located in `buildSrc`.
+```text
+add 25.50 food 2026-11-30 lunch
+list
+summary 2026-11
+delete 1
+```
 
-This project uses a version catalog (see `gradle/libs.versions.toml`) to declare and version dependencies
-and both a build cache and a configuration cache (see `gradle.properties`).
+## Build
+
+Windows:
+
+```text
+.\gradlew.bat build
+```
+
+## Run
+
+Use IntelliJ IDEA to run `Main.kt`.
+
+## Data storage
+
+Expenses are stored in `data/expenses.db`.
+
+## Data structures
+
+The application uses `LinkedHashMap<Long, Expense>` to store expenses by ID
+while preserving insertion order.
+
+It uses `TreeMap<String, BigDecimal>` to produce sorted category totals
+for monthly summaries.
+
+## Architecture
+
+- `Main.kt`: command-line interaction
+- `CommandParser.kt`: command parsing and validation
+- `ExpenseService.kt`: business rules
+- `ExpenseRepository.kt`: persistence
+- `Expense.kt`: domain model
+
+## Testing
+
+Tests cover command parsing, listing expenses, deleting expenses,
+monthly summaries and invalid input.
+
+Run the tests with:
+
+```text
+.\gradlew.bat test
+```
+
+## Static analysis
+
+Static analysis is configured in the Gradle build and is run before submission.
+
+## Reflection
+
+Using Git branches, pull requests, automated tests and static analysis made
+the development process easier to review and helped identify errors earlier.

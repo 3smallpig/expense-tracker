@@ -62,7 +62,7 @@ class ExpenseRepository(
                         expenses[expense.id] = expense
                     }
                 } catch (exception: Exception) {
-                    println("Warning: skipped invalid data line.")
+                    println("Warning: skipped invalid data line: ${exception.message}")
                 }
             }
     }

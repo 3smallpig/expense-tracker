@@ -3,6 +3,7 @@ package com.example.expense
 import java.math.BigDecimal
 import java.time.LocalDate
 import java.time.YearMonth
+import java.time.format.DateTimeParseException
 import java.util.TreeMap
 
 class ExpenseService(
@@ -30,7 +31,7 @@ class ExpenseService(
 
         val date = try {
             LocalDate.parse(dateText)
-        } catch (exception: Exception) {
+        } catch (exception: DateTimeParseException) {
             return "Error: date must use yyyy-MM-dd format."
         }
 
@@ -88,7 +89,7 @@ class ExpenseService(
     fun summary(monthText: String): String {
         val month = try {
             YearMonth.parse(monthText)
-        } catch (exception: Exception) {
+        } catch (exception: DateTimeParseException) {
             return "Error: month must use yyyy-MM format."
         }
 

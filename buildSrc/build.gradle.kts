@@ -6,7 +6,7 @@ plugins {
 }
 
 kotlin {
-    jvmToolchain(27)
+    jvmToolchain(25)
 }
 
 dependencies {

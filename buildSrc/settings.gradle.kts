@@ -3,6 +3,7 @@ dependencyResolutionManagement {
     // Use Maven Central and the Gradle Plugin Portal for resolving dependencies in the shared build logic (`buildSrc`) project.
     @Suppress("UnstableApiUsage")
     repositories {
+        maven { url = uri("https://maven.aliyun.com/repository/public") }
         mavenCentral()
     }
 

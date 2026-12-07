@@ -15,16 +15,16 @@ repositories {
 }
 
 kotlin {
-    jvmToolchain(27)
+    jvmToolchain(25)
 
     compilerOptions {
-        jvmTarget.set(JvmTarget.fromTarget("26"))
+        jvmTarget.set(JvmTarget.fromTarget("25"))
     }
 }
 
 java {
-    sourceCompatibility = JavaVersion.toVersion(26)
-    targetCompatibility = JavaVersion.toVersion(26)
+    sourceCompatibility = JavaVersion.toVersion(25)
+    targetCompatibility = JavaVersion.toVersion(25)
 }
 
 dependencies {
